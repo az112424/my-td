@@ -1,0 +1,246 @@
+      :root {
+        color-scheme: dark;
+        --ink: #edfaff;
+        --cyan: #4deeea;
+        --pink: #fe53bb;
+        --yellow: #f5d90a;
+        --panel: rgba(8, 15, 31, 0.86);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        overflow: hidden;
+      }
+
+      body {
+        display: grid;
+        place-items: center;
+        font-family: "Trebuchet MS", "Arial Black", sans-serif;
+        color: var(--ink);
+        background:
+          radial-gradient(circle at 50% 115%, rgba(254, 83, 187, 0.28), transparent 38%),
+          linear-gradient(135deg, #070a18 0%, #101b35 55%, #090711 100%);
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          linear-gradient(rgba(77, 238, 234, 0.025) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(77, 238, 234, 0.025) 1px, transparent 1px);
+        background-size: 32px 32px;
+        mask-image: linear-gradient(to bottom, transparent, black 30%, black 75%, transparent);
+      }
+
+      .game-shell {
+        position: relative;
+        width: min(94vw, 760px);
+        height: min(90vh, 760px);
+        max-height: 760px;
+      }
+
+      .topbar {
+        height: 64px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0 18px;
+        border: 1px solid rgba(77, 238, 234, 0.25);
+        border-bottom: 0;
+        border-radius: 18px 18px 0 0;
+        background: rgba(7, 10, 24, 0.78);
+        box-shadow: 0 -10px 40px rgba(77, 238, 234, 0.05);
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 14px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        width: 12px;
+        height: 12px;
+        transform: rotate(45deg);
+        border: 2px solid var(--cyan);
+        box-shadow: 0 0 14px var(--cyan);
+      }
+
+      .stats {
+        display: flex;
+        gap: 20px;
+      }
+
+      .stat {
+        min-width: 72px;
+        text-align: right;
+      }
+
+      .stat-label {
+        display: block;
+        margin-bottom: 2px;
+        color: rgba(237, 250, 255, 0.55);
+        font-size: 9px;
+        letter-spacing: 0.16em;
+      }
+
+      .stat-value {
+        color: var(--cyan);
+        font-size: 20px;
+        font-variant-numeric: tabular-nums;
+        text-shadow: 0 0 12px rgba(77, 238, 234, 0.65);
+      }
+
+      .canvas-wrap {
+        position: relative;
+        height: calc(100% - 64px);
+        overflow: hidden;
+        border: 1px solid rgba(77, 238, 234, 0.25);
+        border-radius: 0 0 18px 18px;
+        background: #090d20;
+        box-shadow:
+          0 20px 70px rgba(0, 0, 0, 0.38),
+          inset 0 0 40px rgba(77, 238, 234, 0.04);
+      }
+
+      canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+        touch-action: none;
+      }
+
+      .overlay {
+        position: absolute;
+        inset: 0;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        background: rgba(5, 8, 22, 0.66);
+        backdrop-filter: blur(5px);
+        transition: opacity 180ms ease;
+      }
+
+      .overlay.hidden {
+        opacity: 0;
+        pointer-events: none;
+      }
+
+      .menu {
+        width: min(86%, 380px);
+        padding: 34px 28px 30px;
+        border: 1px solid rgba(77, 238, 234, 0.24);
+        border-radius: 16px;
+        background: var(--panel);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.38), 0 0 40px rgba(77, 238, 234, 0.06);
+      }
+
+      h1 {
+        margin: 0 0 8px;
+        font-size: clamp(38px, 8vw, 64px);
+        line-height: 0.9;
+        letter-spacing: -0.06em;
+        text-transform: uppercase;
+        text-shadow: 4px 4px 0 rgba(254, 83, 187, 0.45);
+      }
+
+      .subtitle {
+        margin: 0 0 26px;
+        color: rgba(237, 250, 255, 0.68);
+        font-family: monospace;
+        font-size: 12px;
+        letter-spacing: 0.12em;
+      }
+
+      button {
+        min-width: 180px;
+        height: 52px;
+        border: 0;
+        border-radius: 8px;
+        font: 900 13px "Trebuchet MS", sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: #07101d;
+        background: var(--cyan);
+        box-shadow: 0 8px 28px rgba(77, 238, 234, 0.22);
+        cursor: pointer;
+        transition: transform 120ms ease, box-shadow 120ms ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 34px rgba(77, 238, 234, 0.32);
+      }
+
+      button:active {
+        transform: translateY(1px);
+      }
+
+      .controls {
+        margin-top: 18px;
+        color: rgba(237, 250, 255, 0.42);
+        font: 10px monospace;
+        letter-spacing: 0.08em;
+      }
+
+      @media (max-height: 620px) {
+        .game-shell {
+          height: 96vh;
+        }
+
+        .topbar {
+          height: 52px;
+        }
+
+        .canvas-wrap {
+          height: calc(100% - 52px);
+        }
+
+        .menu {
+          padding: 24px 20px 20px;
+        }
+      }
+
+      @media (max-width: 520px) {
+        .game-shell {
+          width: 100vw;
+          height: 100vh;
+          max-height: none;
+        }
+
+        .topbar {
+          border-right: 0;
+          border-left: 0;
+          border-radius: 0;
+        }
+
+        .canvas-wrap {
+          border-right: 0;
+          border-left: 0;
+          border-radius: 0;
+        }
+
+        .brand span:last-child {
+          display: none;
+        }
+
+        .stats {
+          gap: 8px;
+        }
+
+        .stat {
+          min-width: 58px;
+        }
+      }
